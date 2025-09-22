@@ -1,102 +1,84 @@
-import Image from "next/image";
+// app/page3.tsx
+import Image from 'next/image';
 
-export default function Home() {
+export default function HomePage3() {
+  const products = [
+    { id: 1, name: 'Wireless Headphones', price: '₹7,999', imageUrl: '/images/headphone.jpg' },
+    { id: 2, name: 'Smartwatch Pro', price: '₹14,999', imageUrl: '/images/smartwatch.jpg' },
+    { id: 3, name: 'Portable Bluetooth Speaker', price: '₹4,499', imageUrl: '/images/speaker.jpg' },
+    { id: 4, name: '4K Ultra HD Monitor', price: '₹29,999', imageUrl: '/images/monitor.jpg' },
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="flex flex-col min-h-screen bg-gray-50 text-gray-900">
+      {/* Header */}
+      <header className="bg-white shadow-lg py-4 px-8">
+        <div className="container mx-auto flex justify-between items-center">
+          <h1 className="text-4xl font-bold text-green-700">Tech Gadgets</h1>
+          
         </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative h-[50vh] flex items-center justify-center text-white mb-12">
+        <Image
+          src="/trr.jpg" // Add a tech-related hero image
+          alt="Latest Tech Gadgets"
+          layout="fill"
+          objectFit="cover"
+          className="absolute inset-0 z-0 opacity-90"
+        />
+        <div className="relative z-10 text-center bg-black bg-opacity-30 p-10 rounded-lg">
+          <h2 className="text-6xl font-black mb-4 tracking-tight drop-shadow-lg">Discover Our Latest Innovations</h2>
+          <p className="text-xl max-w-3xl mx-auto leading-relaxed drop-shadow">
+            Unleash the future with our cutting-edge technology. Experience performance, style, and innovation.
+          </p>
+          <button className="mt-8 px-8 py-4 bg-green-500 text-white font-semibold rounded-full shadow-xl hover:bg-green-600 transition-colors duration-300 text-lg">
+            Shop Now
+          </button>
+        </div>
+      </section>
+
+      {/* Product Grid */}
+      <main className="flex-grow container mx-auto p-8">
+        <section className="text-center mb-10">
+          <h3 className="text-4xl font-bold text-gray-800 mb-4">Featured Products</h3>
+          <p className="text-lg text-gray-600">High-quality gadgets for every enthusiast.</p>
+        </section>
+
+        <section className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mb-12">
+          {products.map(product => (
+            <div key={product.id} className="bg-white rounded-lg shadow-xl overflow-hidden transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
+              <div className="relative h-64 w-full">
+                <Image
+                  src="/ww.jpg"
+                  alt={product.name}
+                  layout="fill"
+                  objectFit="cover"
+                  className="rounded-t-lg"
+                />
+              </div>
+              <div className="p-6 text-center">
+                <h4 className="text-2xl font-bold text-gray-800 mb-2">{product.name}</h4>
+                <p className="text-green-700 text-xl font-semibold mb-4">{product.price}</p>
+                <button className="px-5 py-2 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 transition-colors duration-300">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          ))}
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="bg-gray-800 text-white p-6 mt-12">
+        <div className="container mx-auto text-center">
+          <p>&copy; {new Date().getFullYear()} Tech Gadgets. All rights reserved.</p>
+          <div className="flex justify-center space-x-4 mt-2">
+            <a href="#" className="hover:text-gray-300">Terms</a>
+            <a href="#" className="hover:text-gray-300">Privacy</a>
+          </div>
+        </div>
       </footer>
     </div>
   );
